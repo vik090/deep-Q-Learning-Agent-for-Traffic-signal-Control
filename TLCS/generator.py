@@ -1,7 +1,25 @@
+"""Traffic generation module for SUMO simulation.
+
+Generates traffic routes using Weibull distribution to simulate realistic
+traffic patterns in a four-way intersection. Creates SUMO route files with
+vehicle spawn times and paths.
+"""
+
 import numpy as np
 import math
 
 class TrafficGenerator:
+    """
+    Generates traffic routes for SUMO simulation using Weibull distribution.
+    
+    Creates realistic traffic patterns by distributing vehicle spawn times
+    according to a Weibull distribution and randomly assigning routes through
+    a four-way intersection.
+    
+    Args:
+        max_steps (int): Maximum simulation steps (duration)
+        n_cars_generated (int): Total number of vehicles to generate per episode
+    """
     def __init__(self, max_steps, n_cars_generated):
         self._n_cars_generated = n_cars_generated  # how many cars per episode
         self._max_steps = max_steps

@@ -8,6 +8,7 @@ venv/
 .env/
 env/
 .venv/
+ENV/
 
 # Distribution / packaging
 build/
@@ -24,13 +25,17 @@ var/
 *.egg-info/
 .installed.cfg
 *.egg
+MANIFEST
 
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints
 
-# PyCharm / VSCode
+# PyCharm / VSCode / IDEs
 .idea/
 .vscode/
+*.swp
+*.swo
+*~
 
 # Logs and local config
 *.log
@@ -38,13 +43,38 @@ var/
 *.pyc
 .DS_Store
 
-# SUMO config/cache
-*.net.xml
-*.rou.xml
-*.sumocfg
+# Model outputs (trained models and training data)
+TLCS/models/
+TLCS/models_quick/
+*.h5
+model_structure.png
+
+# SUMO generated files (keep config templates in intersection/)
+TLCS/intersection/episode_routes.rou.xml
 *.traci
-*.log
+
+# Training/testing output data
+**/plot_*.png
+**/plot_*_data.txt
+**/test/
 
 # OS files
 Thumbs.db
 ehthumbs.db
+Desktop.ini
+
+# Python cache
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json

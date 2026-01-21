@@ -1,0 +1,11 @@
+<edges>
+    <edge id="N2TL" from="N" to="TL" priority="78" numLanes="4" speed="25.0" spreadType="center" width="13.0"/>
+    <edge id="S2TL" from="S" to="TL" priority="78" numLanes="4" speed="25.0" spreadType="center" width="13.0"/>
+    <edge id="E2TL" from="E" to="TL" priority="78" numLanes="4" speed="25.0" spreadType="center" width="13.0"/>
+    <edge id="W2TL" from="W" to="TL" priority="78" numLanes="4" speed="25.0" spreadType="center" width="13.0"/>
+    
+    <edge id="TL2N" from="TL" to="N" priority="46" numLanes="4" speed="25.0" spreadType="center" width="13.0"/>
+    <edge id="TL2S" from="TL" to="S" priority="46" numLanes="4" speed="25.0" spreadType="center" width="13.0"/>
+    <edge id="TL2E" from="TL" to="E" priority="46" numLanes="4" speed="25.0" spreadType="center" width="13.0"/>
+    <edge id="TL2W" from="TL" to="W" priority="46" numLanes="4" speed="25.0" spreadType="center" width="13.0"/>
+</edges>

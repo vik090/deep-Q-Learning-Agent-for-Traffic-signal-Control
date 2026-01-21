@@ -1,6 +1,23 @@
+"""Memory module for Experience Replay Buffer.
+
+This module implements the experience replay memory buffer used in Deep Q-Learning.
+It stores past experiences (state, action, reward, next_state) and provides random
+sampling for training the neural network.
+"""
+
 import random
 
 class Memory:
+    """
+    Experience Replay Memory Buffer for Deep Q-Learning.
+    
+    Stores experiences as tuples of (state, action, reward, next_state) and
+    provides random sampling for breaking temporal correlations in training data.
+    
+    Args:
+        size_max (int): Maximum number of experiences to store
+        size_min (int): Minimum number of experiences before sampling is allowed
+    """
     def __init__(self, size_max, size_min):
         self._samples = []
         self._size_max = size_max

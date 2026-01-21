@@ -32,7 +32,22 @@ class TrainModel:
         for _ in range(num_layers):
             x = layers.Dense(width, activation='relu')(x)
 
-        outputs = layers.Dense(self._output_dim, activation='linear')(x)
+        # Dueling DQN: Split into Value and Advantage streams
+        # Value stream: estimates the value of the state V(s)
+        value_stream = layers.Dense(width, activation='relu')(x)
+        value = layers.Dense(1, activation='linear')(value_stream)
+
+        # Advantage stream: estimates the advantage of each action A(s,a)
+        advantage_stream = layers.Dense(width, activation='relu')(x)
+        advantage = layers.Dense(self._output_dim, activation='linear')(advantage_stream)
+
+        # Combine streams: Q(s,a) = V(s) + (A(s,a) - mean(A(s,a)))
+        # Wrap the calculation in a Lambda layer to handle KerasTensors correctly
+        def dueling_dqn_output(args):
+            v, a = args
+            return v + (a - tf.reduce_mean(a, axis=1, keepdims=True))
+
+        outputs = layers.Lambda(dueling_dqn_output, output_shape=(self._output_dim,))([value, advantage])
 
         model = keras.Model(inputs=inputs, outputs=outputs, name='traffic_dqn_model')
 
@@ -88,13 +103,16 @@ class TrainModel:
 
         self._model.save(os.path.join(path, 'trained_model.h5'))
 
-        # Save model structure diagram
-        plot_model(
-            self._model,
-            to_file=os.path.join(path, 'model_structure.png'),
-            show_shapes=True,
-            show_layer_names=True
-        )
+        # Save model structure diagram (optional)
+        try:
+            plot_model(
+                self._model,
+                to_file=os.path.join(path, 'model_structure.png'),
+                show_shapes=True,
+                show_layer_names=True
+            )
+        except Exception as e:
+            print(f"Warning: Could not save model structure diagram: {e}")
 
     @property
     def input_dim(self):
@@ -121,7 +139,13 @@ class TestModel:
         model_file_path = os.path.join(model_folder_path, 'trained_model.h5')
 
         if os.path.isfile(model_file_path):
-            return load_model(model_file_path, compile=False)
+            # Define the custom function for loading
+            def dueling_dqn_output(args):
+                v, a = args
+                return v + (a - tf.reduce_mean(a, axis=1, keepdims=True))
+            
+            # Load model with custom objects
+            return load_model(model_file_path, custom_objects={'dueling_dqn_output': dueling_dqn_output}, compile=False)
         else:
             sys.exit("Error: Model file not found in: " + model_folder_path)
 

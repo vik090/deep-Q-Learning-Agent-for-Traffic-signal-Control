@@ -1,0 +1,12 @@
+<tlLogics>
+    <tlLogic id="TL" type="static" programID="0" offset="0">
+        <phase duration="42" state="GgrrGgrrGgrrGgrr"/> <!-- 0: NS Green -->
+        <phase duration="4"  state="yyrryyrryyrryyrr"/> <!-- 1: NS Yellow -->
+        <phase duration="42" state="rrGgrrGgrrGgrrGg"/> <!-- 2: NS Left Green (Simulated) -->
+        <phase duration="4"  state="rryyrryyrryyrryy"/> <!-- 3: NS Left Yellow -->
+        <phase duration="42" state="rrrrrrrrrrrrrrrr"/> <!-- 4: EW Green (Placeholder) -->
+        <phase duration="4"  state="rrrrrrrrrrrrrrrr"/> <!-- 5: EW Yellow -->
+        <phase duration="42" state="rrrrrrrrrrrrrrrr"/> <!-- 6: EW Left Green -->
+        <phase duration="4"  state="rrrrrrrrrrrrrrrr"/> <!-- 7: EW Left Yellow -->
+    </tlLogic>
+</tlLogics>

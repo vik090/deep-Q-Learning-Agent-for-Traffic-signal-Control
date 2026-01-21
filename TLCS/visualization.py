@@ -1,7 +1,20 @@
+"""Visualization module for plotting training results.
+
+Provides functionality to save training/testing metrics as plots and text files.
+Generates graphs for reward, delay, and queue length metrics over episodes.
+"""
+
 import matplotlib.pyplot as plt
 import os
 
 class Visualization:
+    """
+    Handles visualization and data export for training/testing results.
+    
+    Args:
+        path (str): Directory path where plots and data files will be saved
+        dpi (int): Dots per inch for saved plot images
+    """
     def __init__(self, path, dpi):
             self._path = path
             self._dpi = dpi

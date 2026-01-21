@@ -1,18 +1,6 @@
 import traci
 import numpy as np
-import random
 import timeit
-import os
-
-# phase codes based on environment.net.xml
-PHASE_NS_GREEN = 0  # action 0 code 00
-PHASE_NS_YELLOW = 1
-PHASE_NSL_GREEN = 2  # action 1 code 01
-PHASE_NSL_YELLOW = 3
-PHASE_EW_GREEN = 4  # action 2 code 10
-PHASE_EW_YELLOW = 5
-PHASE_EWL_GREEN = 6  # action 3 code 11
-PHASE_EWL_YELLOW = 7
 
 
 class Simulation:
@@ -126,7 +114,11 @@ class Simulation:
         """
         Activate the correct yellow light combination in sumo
         """
-        yellow_phase_code = old_action * 2 + 1 # obtain the yellow phase code, based on the old action (ref on environment.net.xml)
+        # Map to yellow phases
+        if old_action == 0 or old_action == 2:
+            yellow_phase_code = 1  # NS Yellow
+        else:  # old_action == 1 or old_action == 3
+            yellow_phase_code = 3  # NS Left Yellow
         traci.trafficlight.setPhase("TL", yellow_phase_code)
 
 
@@ -134,16 +126,12 @@ class Simulation:
         """
         Activate the correct green light combination in sumo
         """
-
-
-        if action_number == 0:
-            traci.trafficlight.setPhase("TL", PHASE_NS_GREEN)
-        elif action_number == 1:
-            traci.trafficlight.setPhase("TL", PHASE_NSL_GREEN)
-        elif action_number == 2:
-            traci.trafficlight.setPhase("TL", PHASE_EW_GREEN)
-        elif action_number == 3:
-            traci.trafficlight.setPhase("TL", PHASE_EWL_GREEN)
+        # SUMO only has 4 phases (0-3), map actions directly
+        if action_number == 0 or action_number == 2:
+            green_phase_code = 0  # NS Green
+        else:  # action_number == 1 or action_number == 3
+            green_phase_code = 2  # NS Left Green
+        traci.trafficlight.setPhase("TL", green_phase_code)
 
 
     def _get_queue_length(self):
