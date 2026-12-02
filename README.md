@@ -163,7 +163,7 @@ After training, results are saved in `TLCS/models/model_X/`:
 
 ## Author
 
-- **Pothula Vikram** – *Adapted and maintained*
+- **P Vikramsimha Reddy** – *Adapted and maintained*
 - Based on original work by **Andrea Vidali** – University of Milano-Bicocca
 
 ---
