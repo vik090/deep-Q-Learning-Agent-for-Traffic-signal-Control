@@ -44,6 +44,7 @@ class Simulation:
         old_total_wait = 0
         old_state = -1
         old_action = -1
+        previous_switch_cost = 0
 
         while self._step < self._max_steps:
 
@@ -55,7 +56,7 @@ class Simulation:
             current_total_wait = self._collect_waiting_times()
             
             # Reward 1: Waiting time reduction
-            reward = old_total_wait - current_total_wait
+            reward = old_total_wait - current_total_wait - previous_switch_cost
             
             # Reward 2: Throughput bonus (cars arrived)
             arrived_vehicles = traci.simulation.getArrivedNumber()
@@ -69,12 +70,12 @@ class Simulation:
             # choose the light phase to activate, based on the current state of the intersection
             action = self._choose_action(current_state, epsilon)
                 
-            # Reward 3: Flicker penalty (discourage switching too often)
-            if self._step != 0 and old_action != action:
-                reward -= 10
+            # The next observation completes this action’s replay transition.
+            switched = self._step != 0 and old_action != action
+            previous_switch_cost = 10 if switched else 0
 
             # if the chosen phase is different from the last phase, activate the yellow phase
-            if self._step != 0 and old_action != action:
+            if switched:
                 self._set_yellow_phase(old_action)
                 self._simulate(self._yellow_duration)
 

@@ -1,7 +1,7 @@
 # Deep Q-Learning Agent for Traffic Signal Control
 
 > 🛠️ This repository is a modified version of the original implementation by [Andrea Vidali](https://github.com/AndreaVidali/Deep-QLearning-Agent-for-Traffic-Signal-Control).  
-> Changes were made to simplify usage and improve setup for local testing and educational purposes.
+> This extension adds a target network, Double DQN, separate value and advantage streams, and queue-length features. The simulation tracks waiting time and queues at a four-way intersection.
 
 ## Project Overview
 
@@ -14,7 +14,11 @@ This project implements a Deep Q-Learning agent to optimize traffic signal contr
 3. **Improved Reward Function**:
    - **Waiting Time Reduction**: Primary reward based on change in cumulative waiting time
    - **Throughput Bonus**: +50 reward for each car that completes their journey
-   - **Flicker Penalty**: -10 penalty for rapid signal switching to encourage stable behavior
+   - **Switch cost**: each change after the initial phase costs 10 points. The cost enters replay when the next observation completes the switching action’s transition.
+
+### Validation
+
+Run `python -m unittest discover -s tests` from the repository root with NumPy installed. A mocked intersection checks that the first action is free, a change costs 10, and holding the same phase costs nothing. Existing training artifacts predate the replay fix. Retrain before comparing results.
 
 ---
 
